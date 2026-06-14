@@ -12,6 +12,13 @@
       <span class="slider-label" :class="{ hidden: isDragging || success }">按住滑块向右拖动</span>
       <span class="slider-label success-label" :class="{ visible: success }">✓ 验证通过</span>
 
+      <!-- 成功区域指示器 -->
+      <div class="success-indicator" v-if="!success">
+        <div class="success-dot"></div>
+        <div class="success-dot"></div>
+        <div class="success-dot"></div>
+      </div>
+
       <!-- 滑块按钮 -->
       <div
         class="slider-btn"
@@ -51,20 +58,44 @@ const startX = ref(0);
 const success = ref(false);
 
 // 计算最大可滑动距离（轨道宽度 - 按钮宽度 - 左右各4px内边距）
-const getMaxLeft = () => trackWidth.value - sliderBtnSize - 8;
+const getMaxLeft = () => {
+  // 确保最小值为0
+  const max = trackWidth.value - sliderBtnSize - 8;
+  return max > 0 ? max : 0;
+};
+
+const updateTrackWidth = () => {
+  if (trackRef.value) {
+    // 使用 getBoundingClientRect 获取更精确的宽度（包含 padding 但不包含 margin）
+    const rect = trackRef.value.getBoundingClientRect();
+    trackWidth.value = rect.width;
+    // 调试信息
+    console.log('Track width:', rect.width, 'Max left:', getMaxLeft(), 'Button size:', sliderBtnSize);
+  }
+};
 
 onMounted(() => {
+  updateTrackWidth();
+  
+  // 添加 resize 观察器，当窗口大小变化时重新测量轨道宽度
+  const resizeObserver = new ResizeObserver(() => {
+    updateTrackWidth();
+  });
+  
   if (trackRef.value) {
-    trackWidth.value = trackRef.value.offsetWidth;
+    resizeObserver.observe(trackRef.value);
   }
+  
+  // 清理函数
+  return () => {
+    resizeObserver.disconnect();
+  };
 });
 
 const startDrag = (e) => {
   if (success.value) return;
   // 每次开始拖动时重新测量，防止布局变化
-  if (trackRef.value) {
-    trackWidth.value = trackRef.value.offsetWidth;
-  }
+  updateTrackWidth();
   isDragging.value = true;
   startX.value = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
   document.addEventListener('mousemove', onDrag);
@@ -88,7 +119,9 @@ const stopDrag = () => {
   if (!isDragging.value) return;
   isDragging.value = false;
   const max = getMaxLeft();
-  if (sliderLeft.value >= max - 4) {
+  // 设置一个合理的阈值（按钮宽度的15%），让用户更容易完成验证
+  const threshold = sliderBtnSize * 0.15;
+  if (sliderLeft.value >= max - threshold) {
     sliderLeft.value = max;
     success.value = true;
     emit('success');
@@ -126,6 +159,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   user-select: none;
   transition: border-color 0.3s ease;
+  box-sizing: border-box; /* 确保宽度包含边框 */
 }
 
 .slider-wrap.dragging {
@@ -199,6 +233,7 @@ onBeforeUnmount(() => {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   /* 回弹过渡，仅在非拖动状态生效 */
   will-change: left;
+  box-sizing: border-box; /* 确保宽度包含边框 */
 }
 
 .slider-btn:not(.dragging) {
@@ -250,5 +285,45 @@ onBeforeUnmount(() => {
 .slider-btn.dragging .btn-glow,
 .slider-btn.success .btn-glow {
   opacity: 1;
+}
+
+/* 成功区域指示器 */
+.success-indicator {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.success-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(102, 126, 234, 0.3);
+  animation: pulseDot 1.5s infinite;
+}
+
+.success-dot:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.success-dot:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    background: rgba(102, 126, 234, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    background: rgba(102, 126, 234, 0.6);
+    transform: scale(1.2);
+  }
 }
 </style>
