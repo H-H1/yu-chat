@@ -40,7 +40,7 @@ jobs:
           username: ${{ secrets.DEPLOY_USERNAME }}
           key: ${{ secrets.DEPLOY_KEY }}
           source: |
-            dist/build/h5/*
+            dist/build/h5/
             nginx/conf.d/*
             docker-compose.yml
           target: "/yuchat/h5"
