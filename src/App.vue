@@ -22,6 +22,22 @@ page {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* PC 端隐藏底部 TabBar，移动端保留 */
+@media screen and (min-width: 768px) {
+  uni-tabbar,
+  .uni-tabbar {
+    display: none !important;
+  }
+
+  .uni-app--showtabbar uni-page-wrapper {
+    height: 100% !important;
+  }
+
+  .uni-app--showtabbar uni-page-wrapper::after {
+    display: none !important;
+  }
+}
+
 /* 禁用按钮默认样式 */
 button {
   margin: 0;
