@@ -1,6 +1,6 @@
 services:
   yuchat-frontend:
-    image: nginx:stable-alpine
+    image: nginxinc/nginx-unprivileged:stable-alpine
     container_name: yuchat-frontend
     volumes:
       - /yuchat/h5:/usr/share/nginx/html/build/h5:ro
