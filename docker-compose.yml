@@ -6,11 +6,11 @@ services:
       - /yuchat/h5:/usr/share/nginx/html/build/h5:ro
       - /yuchat/h5/nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
-      - "80:80"
+      - "80:8080"
     networks:
       - yuchat_yuchat_net
     restart: always
-    command: ["nginx", "-g", "pid /tmp/nginx.pid; daemon off;"]
+    command: ["nginx", "-g", "pid /dev/null; daemon off;"]
 
 networks:
   yuchat_yuchat_net:
