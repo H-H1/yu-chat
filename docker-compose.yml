@@ -1,6 +1,6 @@
 services:
   yuchat-frontend:
-    image: nginx:alpine
+    image: nginx:stable-alpine
     container_name: yuchat-frontend
     volumes:
       - /yuchat/h5:/usr/share/nginx/html/build/h5:ro
@@ -10,6 +10,7 @@ services:
     networks:
       - yuchat_yuchat_net
     restart: always
+    command: ["nginx", "-g", "pid /tmp/nginx.pid; daemon off;"]
 
 networks:
   yuchat_yuchat_net:
