@@ -410,7 +410,7 @@ const handleToRegister = () => {
 	position: relative;
 	width: 100%;
 	height: 100vh;
-	background: linear-gradient(135deg, #0a0a14, #141428);
+	background: linear-gradient(135deg, #0b0b0b, #181818);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -463,16 +463,16 @@ const handleToRegister = () => {
 	background:
 		linear-gradient(
 			160deg,
-			rgba(0, 0, 0, 0.95) 0%,
-			rgba(20, 20, 35, 0.92) 30%,
-			rgba(102, 126, 234, 0.06) 50%,
-			rgba(25, 25, 40, 0.93) 70%,
-			rgba(5, 5, 10, 0.97) 100%
+			rgba(8, 8, 8, 0.96) 0%,
+			rgba(26, 26, 26, 0.93) 30%,
+			rgba(255, 255, 255, 0.04) 50%,
+			rgba(24, 24, 24, 0.94) 70%,
+			rgba(5, 5, 5, 0.97) 100%
 		);
 	backdrop-filter: blur(20px);
 	border-radius: 24px;
 	border: 1px solid rgba(255, 255, 255, 0.1);
-	box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(102, 126, 234, 0.08);
+	box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
 	z-index: 5;
 	display: flex;
 	flex-direction: column;
@@ -485,7 +485,7 @@ const handleToRegister = () => {
 		position: absolute;
 		top: 0; left: 0; right: 0;
 		height: 1px;
-		background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.6), rgba(118, 75, 162, 0.4), transparent);
+		background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.15), transparent);
 	}
 
 	// 左下角漫射光晕
@@ -494,7 +494,7 @@ const handleToRegister = () => {
 		position: absolute;
 		bottom: -40px; left: -40px;
 		width: 180px; height: 180px;
-		background: radial-gradient(circle, rgba(102, 126, 234, 0.08) 0%, transparent 70%);
+		background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
 		pointer-events: none;
 	}
 }
@@ -513,10 +513,10 @@ const handleToRegister = () => {
 		content: '';
 		position: absolute;
 		width: 100%; height: 100%;
-		background: linear-gradient(135deg, #667eea, #764ba2);
+		background: linear-gradient(135deg, #4a4a4a, #1d1d1d);
 		border-radius: 22px;
 		transform: rotate(45deg);
-		box-shadow: 0 0 35px rgba(102, 126, 234, 0.7);
+		box-shadow: 0 0 35px rgba(255, 255, 255, 0.12);
 	}
 
 	.logo-inner {
@@ -544,7 +544,7 @@ const handleToRegister = () => {
 		left: 50%;
 		transform: translateX(-50%);
 		width: 36px; height: 2px;
-		background: linear-gradient(90deg, #667eea, #764ba2);
+		background: linear-gradient(90deg, #999, #555);
 		border-radius: 2px;
 	}
 }
@@ -561,7 +561,7 @@ const handleToRegister = () => {
 		position: absolute;
 		top: 0; left: 0; right: 0; bottom: 0;
 		border-radius: 10px;
-		background: linear-gradient(90deg, #667eea, #764ba2);
+		background: linear-gradient(90deg, #a0a0a0, #565656);
 		z-index: -1;
 		opacity: 0;
 		transition: opacity 0.3s ease;
@@ -574,8 +574,8 @@ const handleToRegister = () => {
 	input {
 		width: 100%;
 		height: 50px;
-		background-color: rgba(16, 16, 35, 0.6);
-		border: 1px solid rgba(255, 255, 255, 0.08);
+		background-color: rgba(255, 255, 255, 0.05);
+		border: 1px solid rgba(255, 255, 255, 0.1);
 		color: #fff;
 		padding: 0 46px 0 44px;
 		border-radius: 10px;
@@ -800,7 +800,7 @@ const handleToRegister = () => {
 	width: 100%;
 	height: 50px;
 	line-height: 50px;
-	background: linear-gradient(45deg, #667eea, #764ba2);
+	background: linear-gradient(45deg, #6b6b6b, #3d3d3d);
 	color: #fff;
 	border: none;
 	border-radius: 10px;
@@ -809,7 +809,7 @@ const handleToRegister = () => {
 	position: relative;
 	overflow: hidden;
 	letter-spacing: 4px;
-	box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 	transition: transform 0.15s ease, box-shadow 0.15s ease;
 
 	&::before {
@@ -823,7 +823,7 @@ const handleToRegister = () => {
 
 	&:active {
 		transform: translateY(2px);
-		box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+		box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
 	}
 
 	&[disabled] { opacity: 0.75; }
@@ -834,7 +834,7 @@ const handleToRegister = () => {
 	width: 100%;
 	height: 44px;
 	line-height: 44px;
-	background: linear-gradient(45deg, #764ba2, #667eea);
+	background: linear-gradient(45deg, #4f4f4f, #737373);
 	color: rgba(255, 255, 255, 0.9);
 	border: none;
 	border-radius: 10px;
@@ -843,7 +843,7 @@ const handleToRegister = () => {
 	position: relative;
 	overflow: hidden;
 	letter-spacing: 2px;
-	box-shadow: 0 4px 14px rgba(118, 75, 162, 0.35);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 	transition: box-shadow 0.2s ease;
 
 	&::before {
@@ -858,7 +858,7 @@ const handleToRegister = () => {
 	&:active {
 		opacity: 0.9;
 		transform: translateY(1px);
-		box-shadow: 0 2px 8px rgba(118, 75, 162, 0.25);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 	}
 
 	&[disabled] { opacity: 0.6; }
@@ -896,7 +896,7 @@ const handleToRegister = () => {
 		position: absolute;
 		bottom: 0; left: 0;
 		width: 0; height: 1px;
-		background: linear-gradient(90deg, #667eea, #764ba2);
+		background: linear-gradient(90deg, #999, #555);
 		transition: width 0.3s ease;
 	}
 
@@ -904,10 +904,57 @@ const handleToRegister = () => {
 
 	&.highlight {
 		color: rgba(255, 255, 255, 0.8);
-		background: linear-gradient(90deg, #a5b4fc, #818cf8);
+		background: linear-gradient(90deg, #d4d4d4, #8a8a8a);
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
 		background-clip: text;
+	}
+}
+
+// PC 端适配：小屏时表单占 85% 宽，桌面端固定合理宽度并放大元素
+@media (min-width: 768px) {
+	.login-form {
+		width: 440px;
+		padding: 56px 48px 48px;
+	}
+
+	.login-logo {
+		width: 84px;
+		height: 84px;
+		margin-bottom: 28px;
+
+		.logo-inner {
+			width: 42px; height: 42px;
+		}
+	}
+
+	.login-title {
+		font-size: 26px;
+		margin-bottom: 38px;
+	}
+
+	.input-group input {
+		height: 54px;
+		font-size: 16px;
+	}
+
+	.login-button {
+		height: 54px;
+		line-height: 54px;
+		font-size: 17px;
+		margin-top: 24px;
+	}
+
+	.tourist-login-button {
+		height: 48px;
+		line-height: 48px;
+		font-size: 15px;
+	}
+
+	.link-text {
+		font-size: 14px;
+
+		&:hover::after { width: 100%; }
 	}
 }
 </style>
