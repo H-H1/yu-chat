@@ -10,7 +10,10 @@ services:
     networks:
       - yuchat_yuchat_net
     restart: always
-    command: ["nginx", "-g", "pid /dev/null; daemon off;"]
+    # 该宿主机默认 seccomp 策略会拦截 pwrite 调用，导致 nginx 写入 pid 失败
+    security_opt:
+      - seccomp=unconfined
+    command: ["nginx", "-g", "pid /tmp/nginx.pid; daemon off;"]
 
 networks:
   yuchat_yuchat_net:
